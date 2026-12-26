@@ -23,7 +23,9 @@ class Pieces(dict):
 
 # Pieces for the common counts, keyed by the count's decimal bytes so the
 # split-out counts need no int conversion. Rarer large counts fall through
-# Pieces.__missing__ and are built (and cached) on first sight.
+# Pieces.__missing__ and are built (and cached) on first sight. The table
+# size (counts under 65) was picked by benchmarking table sizes from 17 to
+# 97 against the kit's large examples, build time included.
 BY_COUNT = Pieces(
     (str(n).encode(), tuple(letter * n for letter in LETTERS)) for n in range(1, 65)
 )
